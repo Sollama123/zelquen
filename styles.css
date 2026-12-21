@@ -1811,16 +1811,14 @@ footer {
     opacity: 0;
     transform: translateY(-8px) scale(.98);
     transform-origin: 50% 0;
-    transition: opacity 110ms var(--ease-out), transform 130ms var(--ease-out),
-                display 110ms allow-discrete;
+    transition: opacity 110ms var(--ease-out), transform 130ms var(--ease-out);
   }
 
   nav.open {
     display: flex;
     opacity: 1;
     transform: none;
-    transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out),
-                display 180ms allow-discrete;
+    transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out);
   }
 
   @starting-style {
