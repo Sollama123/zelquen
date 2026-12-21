@@ -3,6 +3,8 @@
 The static marketing site for **Zelquen**, the private hold-to-talk dictation app for macOS:
 hold a key, speak, let go — the words land at your cursor, transcribed on your Mac.
 
+**Live:** https://sollama123.github.io/zelquen/
+
 Open `index.html`. There is no build step, no bundler, no framework, no dependencies.
 
 ```sh
