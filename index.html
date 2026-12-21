@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F3EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070C0A" media="(prefers-color-scheme: dark)">
+
+  <title>Zelquen — private hold-to-talk dictation for macOS</title>
+  <meta name="description" content="Hold a key, speak, let go. Zelquen transcribes locally on your Mac and pastes at your cursor. No account, no cloud, no audio leaving your machine.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zelquen — Say it. It's written.">
+  <meta property="og:description" content="Private, hold-to-talk dictation for macOS. Your voice stays on your Mac.">
+  <meta property="og:image" content="assets/og-image.svg">
+  <meta property="og:image:alt" content="Zelquen. Say it. It's written.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zelquen — private dictation for macOS">
+  <meta name="twitter:description" content="Hold a key, speak, let go. Transcribed on your Mac.">
+  <meta name="twitter:image" content="assets/og-image.svg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Zelquen",
+    "softwareVersion": "0.1.0",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "macOS 14+",
+    "description": "Private hold-to-talk dictation with local transcription on your Mac.",
+    "license": "https://opensource.org/license/mit",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg"
+       aria-hidden="true" focusable="false">
+    <symbol id="mark" viewBox="0 0 42 24">
+      <path d="M1 12h11m3-4v8m4-13v18m4-15v12m4-9v6m3-3h11"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="mic" viewBox="0 0 24 24">
+      <rect x="9" y="3" width="6" height="12" rx="3"/>
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/>
+    </symbol>
+    <symbol id="hourglass" viewBox="0 0 24 24">
+      <path d="M5 3h14M5 21h14M7 3v4l5 5-5 5v4M17 3v4l-5 5 5 5v4"/>
+    </symbol>
+    <symbol id="local" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="14" rx="2"/>
+      <path d="M8 21h8M12 18v3M6 11h2m2-3v6m3-8v10m3-7v4m2-2h1"/>
+    </symbol>
+    <symbol id="clipboard" viewBox="0 0 24 24">
+      <rect x="8" y="3" width="8" height="5" rx="1.5"/>
+      <path d="M8 5H5v16h14V5h-3M8 13l3 3 5-5"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2"/>
+      <path d="M15 8V3H3v12h5"/>
+    </symbol>
+    <symbol id="escape" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="3"/>
+      <path d="M16 15v-3a3 3 0 0 0-3-3H7m3-3L7 9l3 3"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l4 2"/>
+    </symbol>
+    <symbol id="menubar" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <path d="M3 10h18M6 7h3m6 0h2"/>
+    </symbol>
+    <symbol id="model" viewBox="0 0 24 24">
+      <path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>
+    </symbol>
+    <symbol id="folder" viewBox="0 0 24 24">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/>
+    </symbol>
+    <symbol id="code" viewBox="0 0 24 24">
+      <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/>
+    </symbol>
+    <symbol id="sliders" viewBox="0 0 24 24">
+      <path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/>
+      <circle cx="9" cy="6" r="2"/>
+      <circle cx="15" cy="12" r="2"/>
+      <circle cx="9" cy="18" r="2"/>
+    </symbol>
+    <symbol id="reset-icon" viewBox="0 0 24 24">
+      <path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Zelquen home">
+        <svg aria-hidden="true"><use href="#mark"/></svg>
+        Zelquen
+      </a>
+
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#demo">Demo</a>
+        <a href="#compare">Before / After</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#build">Build</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="platform">macOS 14+</span>
+        <a class="btn btn-primary compact" href="#demo">
+          Try the demo
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-controls="navigation" aria-expanded="false"
+                aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 8h18M3 16h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero band-dark" aria-labelledby="headline">
+      <div class="wrap hero-inner">
+        <p class="eyebrow hero-label">
+          <span class="signal-dot"></span>
+          PRIVATE DICTATION FOR MACOS
+        </p>
+
+        <h1 id="headline">Say it. <span>It's written.</span></h1>
+
+        <p class="hero-copy">
+          Hold a key, speak, let go. Zelquen transcribes on your Mac
+          and puts the words at your cursor.
+        </p>
+        <p class="hero-promise">
+          No account. No cloud. No audio leaving your machine.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">
+            Try the live demo
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <a class="btn btn-secondary" href="#how">See how it works</a>
+
+          <!-- OWNER: when a signed build is published, replace the secondary CTA with:
+            <a class="btn btn-primary" href="REPLACE_WITH_REAL_DOWNLOAD_URL">Download for macOS</a>
+            Do not enable this until the URL exists. -->
+        </div>
+
+        <p class="hero-meta">Zelquen 0.1.0 · MIT · macOS&nbsp;14+ · Apple silicon and Intel</p>
+      </div>
+
+      <div class="wrap hero-visual" aria-hidden="true">
+        <div class="hv-meta">
+          <span>Listening… 0:03</span>
+          <span>Pasted</span>
+        </div>
+        <div class="hv-bars">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="hv-type">
+          <span class="hv-text">Hold the key, say what you mean, let go.</span>
+          <span class="hv-caret"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section rule split problem">
+      <div data-reveal>
+        <p class="eyebrow">THE PROBLEM</p>
+        <h2>The thought is fast.<br>The keyboard is not.</h2>
+      </div>
+      <div class="prose" data-reveal>
+        <p>You type at the speed of your hands, not your head.</p>
+        <p>By the time the sentence reaches the screen, you have
+          already started editing it.</p>
+        <p>Cloud dictation saves the typing, but sends your voice
+          to somebody else's computer.</p>
+        <p class="muted">Zelquen removes the keyboard from the middle,
+          and keeps the audio on your Mac.</p>
+      </div>
+    </section>
+
+    <section class="wrap section rule" id="how">
+      <div data-reveal>
+        <p class="eyebrow">HOW IT WORKS</p>
+        <h2>Four steps. One of them is letting go.</h2>
+      </div>
+
+      <ol class="steps">
+        <li data-reveal>
+          <span class="step-number">01</span>
+          <h3>Hold</h3>
+          <p>Hold <kbd>Fn</kbd>, Right <kbd>⌥</kbd> or Right
+            <kbd>⌘</kbd>. A listen-only tap notices the hotkey.</p>
+        </li>
+        <li data-reveal>
+          <span class="step-number">02</span>
+          <h3>Speak</h3>
+          <p>The microphone opens, the menu bar icon becomes a
+            waveform, and the HUD counts the seconds.</p>
+        </li>
+        <li data-reveal>
+          <span class="step-number">03</span>
+          <h3>Release</h3>
+          <p>The transcription engine reads the audio locally. Short
+            clips usually take under a second once warm. The first
+            run can take about 20 seconds.</p>
+        </li>
+        <li data-reveal>
+          <span class="step-number">04</span>
+          <h3>Land</h3>
+          <p>The text lands at your cursor. If the target app
+            changes, Zelquen shows <span class="state-text">Copied — press ⌘V</span>.</p>
+        </li>
+      </ol>
+
+      <p class="note" data-reveal>
+        <kbd>esc</kbd> Escape cancels at any point before the paste is sent.
+        Recordings stop at five minutes.
+      </p>
+    </section>
+
+    <section class="demo-band band-dark" id="demo" aria-labelledby="demo-title">
+      <div class="wrap demo-inner">
+        <div data-reveal>
+          <p class="eyebrow">TRY ZELQUEN</p>
+          <h2 id="demo-title">Hold. Speak. Let go.</h2>
+          <p class="demo-intro">
+            Hold the key below to try the interaction. The words in the
+            simulated voice field are what lands in the document.
+            Nothing is recorded or transcribed.
+          </p>
+          <p class="demo-label">
+            INTERACTIVE PREVIEW — SIMULATION, NO MICROPHONE, NO AUDIO LEAVES THIS PAGE
+          </p>
+        </div>
+
+        <div class="stage" id="stage" data-state="idle">
+          <div class="demo-strip" aria-hidden="true">
+            <span>
+              <svg class="mini-mark"><use href="#mark"/></svg>
+              Zelquen
+            </span>
+            <svg class="state-icon" id="state-icon">
+              <use href="#mic"/>
+            </svg>
+          </div>
+
+          <div class="stage-body">
+            <div class="hud-space">
+              <div class="hud" role="status" aria-live="polite"
+                   aria-atomic="true">
+                <span class="wave" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+                <span id="hud-text"></span>
+                <span id="timer" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="stage-grid">
+              <div class="voice-panel">
+                <label class="panel-label" for="voice">SIMULATED VOICE</label>
+                <textarea id="voice" class="voice" rows="3"
+                          spellcheck="false" autocomplete="off"
+                          aria-describedby="voice-help">Hold the key, say what you mean, let go.</textarea>
+                <p id="voice-help" class="small muted">
+                  Type the words you would say. On release they are typed
+                  into the document exactly as written.
+                </p>
+
+                <div class="key-area">
+                  <button type="button" class="keycap" id="keycap"
+                          aria-pressed="false"
+                          aria-describedby="key-instructions keyboard-help"
+                          aria-label="Fn, Globe. Hold to simulate dictation">
+                    <span>Fn</span>
+                    <small>Globe</small>
+                  </button>
+
+                  <p id="key-instructions">
+                    Hold to talk · release to finish · Esc to cancel
+                  </p>
+                  <p class="keyboard-help" id="keyboard-help">
+                    Keyboard: focus the key, then hold Space or Enter.
+                  </p>
+                </div>
+              </div>
+
+              <div class="document-panel">
+                <span class="panel-label">DOCUMENT</span>
+
+                <div class="document">
+                  <div class="editor" id="editor"
+                       contenteditable="plaintext-only"
+                       role="textbox" aria-multiline="true"
+                       aria-label="Demo document"
+                       aria-placeholder="Start typing, or hold the key…"
+                       spellcheck="false"></div>
+                </div>
+
+                <div class="clipboard-space">
+                  <div class="clipboard-chip" id="clipboard-chip" hidden>
+                    <div class="chip-label">
+                      CLIPBOARD
+                      <span>Simulated · not copied to your device</span>
+                    </div>
+                    <span id="clipboard-text"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-controls">
+              <label class="toggle-label">
+                <input type="checkbox" id="copy-only" role="switch">
+                <span class="switch" aria-hidden="true"></span>
+                <span>Simulate copy-only (no Accessibility)</span>
+              </label>
+              <button type="button" id="reset" class="text-button">
+                <svg aria-hidden="true"><use href="#reset-icon"/></svg>
+                Reset
+              </button>
+            </div>
+
+            <noscript>
+              <p>Enable JavaScript to try the interactive preview.</p>
+            </noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare-band band-dark" id="compare">
+      <div class="wrap section">
+        <div data-reveal>
+          <p class="eyebrow">BEFORE / AFTER</p>
+          <h2>The same sentence, two ways.</h2>
+          <p class="section-intro">
+            One is a sentence you have to type. The other is a sentence
+            you said once.
+          </p>
+        </div>
+
+        <div class="comparison">
+          <article data-reveal>
+            <p class="eyebrow before-label">BEFORE</p>
+            <h3>Typing it out</h3>
+
+            <figure class="ba-media" data-media-slot="before"
+                    data-media-kind="image" aria-hidden="true">
+              <!-- OWNER MEDIA SLOT — BEFORE (image).
+                Leave this element empty. Add one real screenshot here after delivery:
+                <img src="assets/before.png" alt="…" width="1600" height="1000">
+                Do not fill it with a mock, a stock photo, or a generated graphic. -->
+            </figure>
+
+            <ul class="comparison-list">
+              <li>The thought arrives. Then the typing starts.</li>
+              <li>Forty words a minute, if you are quick.</li>
+              <li>Every correction is another trip back through the sentence.</li>
+            </ul>
+          </article>
+
+          <article data-reveal>
+            <p class="eyebrow">AFTER</p>
+            <h3>Saying it once</h3>
+
+            <figure class="ba-media" data-media-slot="after"
+                    data-media-kind="video" aria-hidden="true">
+              <!-- OWNER MEDIA SLOT — AFTER (video).
+                Leave this element empty. Add one real screen recording here after delivery:
+                <video src="assets/after.mp4" width="1600" height="1000" autoplay muted loop playsinline></video>
+                Do not fill it with a mock, a stock clip, or a generated animation. -->
+            </figure>
+
+            <ul class="comparison-list">
+              <li>Hold the key, say the sentence, let go.</li>
+              <li>The words land at the cursor, already punctuated.</li>
+              <li>The audio is deleted. Nothing was uploaded.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features">
+      <div data-reveal>
+        <p class="eyebrow">FEATURES</p>
+        <h2>Small app. Serious details.</h2>
+      </div>
+
+      <div class="features">
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#local"/></svg>
+          <h3>Local by default</h3>
+          <p>The transcription engine runs on your Mac. Temporary audio
+            is kept in a private folder and deleted after the session.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#clipboard"/></svg>
+          <h3>Clipboard-safe paste</h3>
+          <p>Zelquen snapshots your clipboard, checks the transcript
+            write and pastes. After 0.3 seconds, it restores the old
+            clipboard only if nothing else changed it.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#copy"/></svg>
+          <h3>Copy-only fallback</h3>
+          <p>If auto-paste is off, Accessibility is missing or the
+            destination is uncertain, Zelquen copies instead:
+            <span class="state-text">Copied — press ⌘V</span>.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#escape"/></svg>
+          <h3>Escape always cancels</h3>
+          <p>Stop a recording, transcription or unsent paste.
+            Once ⌘V has been sent, the paste completes.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#clock"/></svg>
+          <h3>Five-minute cap</h3>
+          <p>A timer and a separate audio byte limit stop the
+            recording. Zelquen transcribes what it captured.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#menubar"/></svg>
+          <h3>Menu bar, not Dock</h3>
+          <p>Click to start or stop. Right-click to cancel,
+            copy the last transcript, open Settings or Permissions,
+            or quit.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#model"/></svg>
+          <h3>Model manager</h3>
+          <p>Download the base English model (142 MB) with progress and
+            cancellation. Zelquen checks the size, SHA-256 and file
+            header before installing it atomically.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#folder"/></svg>
+          <h3>Choose your model</h3>
+          <p>Select a valid <code>ggml-*.bin</code> from the Models
+            folder. Dictation stays in English: the engine is called
+            with <code>-l en</code>.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#code"/></svg>
+          <h3>No third-party packages</h3>
+          <p>Swift 6, SwiftPM, AppKit, SwiftUI and AVFoundation.
+            No external Swift packages. The transcription CLI is
+            installed separately.</p>
+        </article>
+
+        <article data-reveal>
+          <svg aria-hidden="true"><use href="#sliders"/></svg>
+          <h3>Visible permissions</h3>
+          <p>Zelquen Setup shows live permission status. Request Access
+            opens the relevant System Settings pane when needed.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="privacy-band band-dark" id="privacy">
+      <div class="wrap section">
+        <p class="eyebrow">PRIVACY</p>
+        <div class="split privacy-layout">
+          <div data-reveal>
+            <h2>Your voice stays on your Mac.
+              <span>That is the whole architecture.</span>
+            </h2>
+            <p class="privacy-copy">
+              A private note should not need a trip to a server.
+              Zelquen records and transcribes on the computer in front
+              of you.
+            </p>
+            <ul class="never">
+              <li>No account.</li>
+              <li>No analytics or telemetry.</li>
+              <li>No audio upload.</li>
+              <li>No keyboard logging.</li>
+            </ul>
+            <p class="small muted">
+              The keyboard event tap is listen-only. It ignores keys
+              other than the selected hotkey and Escape, and cannot
+              modify or block events.
+            </p>
+          </div>
+
+          <div class="audio-path" data-reveal>
+            <h3>What actually happens to your audio</h3>
+            <ol>
+              <li>The microphone opens only while a recording is active.</li>
+              <li>
+                Audio is written to a private temporary file.
+                <code class="file-path">…/T/Zelquen/Recordings/&lt;UUID&gt;/recording.wav</code>
+                Folder <code>0700</code>. File <code>0600</code>.
+              </li>
+              <li>
+                The transcription CLI reads the file locally.
+                Zelquen launches it with an argument array, never
+                through a shell.
+              </li>
+              <li>
+                The folder is deleted after transcription, failure or
+                cancellation. Quitting waits for cleanup. Abandoned
+                session folders older than an hour are removed at launch.
+              </li>
+              <li>
+                The only network request is the base English model
+                download, and only when you click the download button.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section rule" id="build">
+      <div data-reveal>
+        <p class="eyebrow">BUILD FROM SOURCE</p>
+        <h2>Build it yourself in about a minute.</h2>
+      </div>
+
+      <div class="split build-layout">
+        <div id="requirements" data-reveal>
+          <h3>What you need</h3>
+          <ul class="requirements">
+            <li>macOS 14 or newer</li>
+            <li>Xcode 16 or newer with Swift 6</li>
+            <li>A microphone</li>
+            <li><a href="https://brew.sh"
+                   rel="noopener noreferrer">Homebrew</a>, plus the
+              transcription CLI named in Zelquen's README</li>
+            <li>A checkout of the Zelquen source</li>
+          </ul>
+
+          <p class="small muted">
+            There is no public signed download yet.
+            Zelquen is MIT-licensed source.
+          </p>
+        </div>
+
+        <div data-reveal>
+          <div class="code-card">
+            <div class="code-heading">
+              <span>TERMINAL</span>
+              <button class="text-button" type="button" id="copy-commands">
+                <svg aria-hidden="true"><use href="#copy"/></svg>
+                <span>Copy commands</span>
+              </button>
+            </div>
+            <pre><code id="commands"># From the parent of your Zelquen checkout
+cd zelquen
+swift build
+swift test
+./scripts/build-app.sh
+open dist/Zelquen.app</code></pre>
+          </div>
+          <p id="copy-feedback" class="small" role="status"></p>
+          <p class="small muted">
+            Ad-hoc signed. macOS asks for permissions again after every rebuild.
+            Grant them on the build you intend to keep.
+          </p>
+          <p class="small muted">
+            On first launch, grant Microphone access and open
+            Settings → Model to download the base English model.
+            Input Monitoring enables the hotkey. Accessibility
+            enables automatic paste.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section rule faq-layout" id="faq">
+      <div data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2>A few questions.</h2>
+      </div>
+      <div class="questions" data-reveal>
+        <details open>
+          <summary>Does my audio go anywhere?</summary>
+          <p>No. Transcription runs on your Mac. The only network
+            request is the model download you choose to start.</p>
+        </details>
+
+        <details>
+          <summary>Is there a download?</summary>
+          <p>Not yet. Zelquen is MIT-licensed source.
+            <a href="#build">Build it from your checkout</a>.
+            A signed build is planned.</p>
+        </details>
+
+        <details>
+          <summary>Does it work in every app?</summary>
+          <p>Zelquen uses ⌘V, so the destination needs to support
+            paste. If the target app changes, Zelquen copies instead.
+            If it cannot safely preserve your clipboard, you can
+            retry with Copy Last Transcript.</p>
+        </details>
+
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Nothing. Zelquen is available under the MIT licence.</p>
+        </details>
+
+        <details>
+          <summary>Which Macs?</summary>
+          <p>macOS 14 or newer, on Apple silicon and Intel.
+            This version was built and tested on macOS 27.0.1 arm64.</p>
+        </details>
+
+        <details>
+          <summary>Other languages?</summary>
+          <p>Not yet. The default model is English-only, and Zelquen
+            always passes <code>-l en</code> to the transcription
+            engine.</p>
+        </details>
+
+        <details>
+          <summary>Can I use my own speech model?</summary>
+          <p>Yes. Put a valid <code>ggml-*.bin</code> file in the
+            Models folder and select it in Settings → Model.</p>
+        </details>
+
+        <details>
+          <summary>What happens if I hold the key too long?</summary>
+          <p>Recording stops at five minutes and Zelquen transcribes
+            what it captured. It handles one dictation at a time.
+            It is not a meeting recorder or a file transcription tool.</p>
+        </details>
+
+        <details>
+          <summary>Does it record when I'm not dictating?</summary>
+          <p>No. The microphone opens only for an active recording,
+            started with the hotkey or the menu bar icon.</p>
+        </details>
+
+        <details>
+          <summary>Why does macOS ask for Input Monitoring?</summary>
+          <p>To detect the hotkey and Escape through a listen-only
+            event tap. Zelquen ignores other keys and does not store
+            what you type. Without this permission, the menu bar
+            controls still work.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band-dark">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Zelquen home">
+            <svg aria-hidden="true"><use href="#mark"/></svg>
+            Zelquen
+          </a>
+          <p>Private, hold-to-talk dictation for macOS.</p>
+        </div>
+
+        <div>
+          <h2>Product</h2>
+          <a href="#how">How it works</a>
+          <a href="#demo">Demo</a>
+          <a href="#compare">Before / After</a>
+          <a href="#privacy">Privacy</a>
+        </div>
+
+        <div>
+          <h2>Build</h2>
+          <a href="#requirements">Requirements</a>
+          <a href="#build">Build from source</a>
+          <a href="#requirements">Homebrew</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div>
+          <h2>Facts</h2>
+          <span>Version 0.1.0</span>
+          <span>MIT licence</span>
+          <span>macOS 14+</span>
+        </div>
+      </div>
+
+      <p class="footer-wordmark" aria-hidden="true">Zelquen</p>
+
+      <div class="footer-bottom">
+        <span>© 2026 Zelquen · MIT · Made for macOS</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
