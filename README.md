@@ -1,50 +1,37 @@
-# Zelquen — website
+# Zelquen: website
 
-The static marketing site for **Zelquen**, the private hold-to-talk dictation app for macOS:
-hold a key, speak, let go — the words land at your cursor, transcribed on your Mac.
+Static marketing site for **Zelquen**, private hold-to-talk dictation for macOS.
+Live: https://sollama123.github.io/zelquen/ (GitHub Pages, served from `main` at `/`).
 
-**Live:** https://sollama123.github.io/zelquen/
-
-Open `index.html`. There is no build step, no bundler, no framework, no dependencies.
+No build step, no framework, no fonts, no third-party requests.
 
 ```sh
-open index.html
-```
-
-## Test
-
-The acceptance suite drives the real page in headless Chromium with Playwright — **179 checks**:
-
-```sh
-npm install
+npm ci
 npx playwright install chromium
-npm test
+npm test        # serves the repo at /zelquen/ and runs the checks in headless Chromium
+node scripts/make-assets.js   # re-render assets/og-image.png and apple-touch-icon.png from the SVGs
 ```
-
-It covers page structure and landmarks, metadata (title, description, Open Graph, Twitter, JSON-LD),
-brand and copy constraints, the simulated-dictation demo state machine (pointer, keyboard, touch-ready,
-Escape, copy-only, reset), scroll reveal, no-JS and reduced-motion behaviour, contrast of the colour
-tokens, responsive layout at 360–1440 px, keyboard tab order, and print.
 
 ## Layout
 
 ```
-index.html            the page: sections, copy, metadata, inline SVG sprite
-styles.css            tokens (light / dark / .band-dark), components, responsive, print
-app.js                demo state machine, scroll reveal, scroll progress, header, copy button
-assets/               favicon.svg, og-image.svg, README.md (editing + deploy notes), MEDIA-SLOTS.md
-tests/test.js         Playwright acceptance suite (npm test)
+index.html    page, copy, metadata, JSON-LD
+styles.css    tokens (light/dark), layout, reduced motion, print
+app.js        the demo (simulated hold-to-talk) and the copy-commands button
+404.html      not-found page (absolute /zelquen/ paths)
+robots.txt, sitemap.xml
+assets/       favicon.svg, og-image.svg/.png, apple-touch-icon.png
+scripts/      make-assets.js
+tests/test.js acceptance checks (also run by .github/workflows/test.yml)
 ```
 
 ## Notes
 
-- Static and self-contained: no fonts, libraries, analytics, cookies or network requests. The only
-  external link is Homebrew in the build section, opened only when clicked.
-- The interactive demo is labelled as a simulation. It never touches the microphone, records audio,
-  or writes to the real clipboard.
-- The two Before / After media frames are intentionally empty; see `assets/MEDIA-SLOTS.md`.
-- `index.html` carries a commented "Download for macOS" CTA. Enable it only when a real signed build
-  has a URL.
-- `assets/README.md` has the editing, deployment and pre-publication checklist.
+- The demo is a simulation: it never touches the microphone, and the words typed into
+  "What you would say" are what lands in the demo document.
+- There is no download or waitlist. The page says so and points to build-from-source.
+  When a signed build exists, add a real download link to the hero and the Get it section.
+- Absolute URLs (canonical, og:image, sitemap) assume https://sollama123.github.io/zelquen/.
+  Update them if the site moves to a custom domain.
 
-MIT © 2026 Zelquen contributors
+MIT licence.

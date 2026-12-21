@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sollama123.github.io/zelquen/sitemap.xml

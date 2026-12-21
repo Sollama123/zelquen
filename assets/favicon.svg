@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"
-     width="32" height="32">
-  <style>
-    path { stroke: #0A6A52; }
-    @media (prefers-color-scheme: dark) {
-      path { stroke: #54E7B3; }
-    }
-  </style>
-  <path d="M2 16h7m3-5v10m4-16v22m4-18v14m3-7h7"
-        fill="none" stroke-width="2.4" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#14110E"/><path d="M7 16v0m5-3v6m4-10v14m4-9v4m5-2v0" fill="none" stroke="#FF8A63" stroke-width="3" stroke-linecap="round"/></svg>
