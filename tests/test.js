@@ -24,7 +24,7 @@ const tests = [];
 const test = (name, fn) => tests.push([name, fn]);
 let browser, base;
 
-async function open(options = {}, url = '') {
+async function open(options = {}, url = '', { dismiss = true } = {}) {
   const context = await browser.newContext(options);
   const page = await context.newPage();
   page.problems = [];
@@ -33,12 +33,25 @@ async function open(options = {}, url = '') {
   page.on('pageerror', e => page.problems.push(String(e)));
   page.on('request', r => page.requests.push(r.url()));
   await page.goto(base + url);
+  if (dismiss) await page.evaluate(() => { const closure = document.getElementById('closure'); if (closure) closure.hidden = true; });
   return page;
 }
 const state = page => page.locator('.demo').getAttribute('data-state');
 const text = page => page.locator('#doc').textContent();
 const done = page => page.waitForSelector('.demo[data-state="done"]');
 const hold = async page => { await page.locator('#key').hover(); await page.mouse.down(); };
+
+test('the suspension notice is written over the page and can be dismissed', async () => {
+  const page = await open({ viewport: { width: 1280, height: 900 } }, '', { dismiss: false });
+  const closure = page.locator('#closure');
+  assert.equal(await closure.isVisible(), true);
+  assert.match(await closure.textContent(), /temporarily suspended/i);
+  assert.match(await closure.textContent(), /training and tuning the models/i);
+  await page.locator('#closure-hide').click();
+  assert.equal(await closure.isVisible(), false);
+  await page.locator('#key').hover();
+  assert.equal(await state(page), 'idle');
+});
 
 test('loads cleanly, with no third-party requests and nothing animating', async () => {
   const page = await open();

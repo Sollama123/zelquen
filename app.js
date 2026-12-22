@@ -83,6 +83,16 @@
   key.addEventListener("blur", () => { if (demo.dataset.state === "recording") cancel(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) cancel(); });
 
+  // The suspension notice sits over the page; this lets a visitor look at the site anyway.
+  const closure = $("closure");
+  const closureHide = $("closure-hide");
+  if (closure && closureHide) {
+    closureHide.addEventListener("click", () => {
+      closure.hidden = true;
+      $("main").focus({ preventScroll: true });
+    });
+  }
+
   const copy = $("copy");
   const feedback = $("copy-status");
   copy.hidden = false;

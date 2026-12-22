@@ -73,23 +73,33 @@ kbd {
 .skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--accent); color: var(--on-accent); z-index: 1; }
 .skip:focus { top: 1rem; }
 
-.notice {
+/* Suspension notice, written over the page until dismissed. */
+.closure {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: .9rem;
-  margin: 0;
-  padding: 1rem 1.25rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: clamp(1rem, 1.5vw, 1.06rem);
-  line-height: 1.5;
+  overflow: auto;
+  padding: 1.5rem;
+  background: var(--paper);
 }
-.notice-icon { flex: none; width: 2rem; height: 2rem; fill: currentColor; }
-.notice-body { display: grid; gap: .15rem; max-width: 54rem; }
-.notice-title { font: 600 1.35em/1.15 var(--serif); letter-spacing: -.01em; }
-@media (max-width: 640px) {
-  .notice { flex-direction: column; text-align: center; gap: .4rem; }
+@supports (backdrop-filter: blur(8px)) {
+  .closure { background: color-mix(in srgb, var(--paper) 93%, transparent); backdrop-filter: blur(12px); }
+}
+.closure-card { display: grid; gap: .9rem; justify-items: center; margin: auto; max-width: 36rem; text-align: center; }
+.closure-icon { width: 2.75rem; height: 2.75rem; fill: var(--accent); }
+.closure-title { font: 600 clamp(2.1rem, 5.5vw, 3.2rem)/1.08 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
+.closure-text { font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.55; max-width: 32em; }
+.closure-action button {
+  min-height: 44px;
+  padding: 0 .5rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 1rem var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 /* Header */

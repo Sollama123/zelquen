@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
-  <noscript><style>.demo { display: none; }</style></noscript>
+  <noscript><style>.demo, .closure-action { display: none; }</style></noscript>
 
   <script type="application/ld+json">
 {
@@ -55,12 +55,14 @@
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
-  <p class="notice" role="note">
-    <svg class="notice-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="4.2" height="17" rx="1.4"/><rect x="13.8" y="3.5" width="4.2" height="17" rx="1.4"/></svg>
-    <span class="notice-body"><strong class="notice-title">Zelquen is temporarily suspended.</strong>
-      Making a lightweight, fully local dictation app — and training and tuning the models for it — is really hard,
-      so the project is on hold for now. The site stays up for reference; there is no download while it is suspended.</span>
-  </p>
+  <section class="closure" id="closure" aria-labelledby="closure-title">
+    <div class="closure-card">
+      <svg class="closure-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="4.2" height="17" rx="1.4"/><rect x="13.8" y="3.5" width="4.2" height="17" rx="1.4"/></svg>
+      <p class="closure-title" id="closure-title">Zelquen is temporarily suspended.</p>
+      <p class="closure-text">Making a lightweight, fully local dictation app — and training and tuning the models for it — is really hard, so the project is on hold for now. The site stays up for reference; there is no download while it is suspended.</p>
+      <p class="closure-action"><button type="button" id="closure-hide">View the site for reference</button></p>
+    </div>
+  </section>
 
   <header class="wrap site-header">
     <a class="brand" href="#top">
