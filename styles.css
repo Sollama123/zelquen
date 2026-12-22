@@ -87,7 +87,6 @@ kbd {
   .closure { background: color-mix(in srgb, var(--paper) 93%, transparent); backdrop-filter: blur(12px); }
 }
 .closure-card { display: grid; gap: .9rem; justify-items: center; margin: auto; max-width: 36rem; text-align: center; }
-.closure-icon { width: 2.75rem; height: 2.75rem; fill: var(--accent); }
 .closure-title { font: 600 clamp(2.1rem, 5.5vw, 3.2rem)/1.08 var(--serif); letter-spacing: -.015em; text-wrap: balance; }
 .closure-text { font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.55; max-width: 32em; }
 .closure-action button {
