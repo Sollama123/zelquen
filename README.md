@@ -1,50 +1,43 @@
-# Zelquen — website
+# Zelquen website
 
-The static marketing site for **Zelquen**, the private hold-to-talk dictation app for macOS:
-hold a key, speak, let go — the words land at your cursor, transcribed on your Mac.
+The static site for **Zelquen**, private hold-to-talk dictation for macOS: hold a key, speak, let go,
+and the words are typed at your cursor, transcribed on your Mac. The app itself is not in this repository.
 
 **Live:** https://sollama123.github.io/zelquen/
 
-Open `index.html`. There is no build step, no bundler, no framework, no dependencies.
-
-```sh
-open index.html
-```
+No build step, framework or runtime dependency. Open `index.html`.
 
 ## Test
 
-The acceptance suite drives the real page in headless Chromium with Playwright — **179 checks**:
-
 ```sh
-npm install
+npm ci
 npx playwright install chromium
 npm test
 ```
 
-It covers page structure and landmarks, metadata (title, description, Open Graph, Twitter, JSON-LD),
-brand and copy constraints, the simulated-dictation demo state machine (pointer, keyboard, touch-ready,
-Escape, copy-only, reset), scroll reveal, no-JS and reduced-motion behaviour, contrast of the colour
-tokens, responsive layout at 360–1440 px, keyboard tab order, and print.
+The tests serve the site under `/zelquen/` in headless Chromium and check metadata, links, the 404 page,
+the demo (mouse, keyboard, assistive click, cancel), no-JavaScript, reduced motion, focus, contrast and
+layout from 320 to 1440 px. CI runs them on every pull request and push to `main`.
 
-## Layout
+## Files
 
-```
-index.html            the page: sections, copy, metadata, inline SVG sprite
-styles.css            tokens (light / dark / .band-dark), components, responsive, print
-app.js                demo state machine, scroll reveal, scroll progress, header, copy button
-assets/               favicon.svg, og-image.svg, README.md (editing + deploy notes), MEDIA-SLOTS.md
-tests/test.js         Playwright acceptance suite (npm test)
-```
+| Path | What |
+| --- | --- |
+| `index.html`, `styles.css`, `app.js` | the page; colours are tokens at the top of `styles.css` |
+| `404.html` | uses absolute `/zelquen/` paths so it works at any depth |
+| `assets/` | favicon, touch icon, sharing image (`og-image.svg` is the source of `og-image.png`) |
+| `sitemap.xml`, `robots.txt` | crawlers only read `robots.txt` at a domain root, so on a project site submit the sitemap by hand |
 
-## Notes
+If you edit `og-image.svg`, export it again as a 1200×630 `og-image.png`.
 
-- Static and self-contained: no fonts, libraries, analytics, cookies or network requests. The only
-  external link is Homebrew in the build section, opened only when clicked.
-- The interactive demo is labelled as a simulation. It never touches the microphone, records audio,
-  or writes to the real clipboard.
-- The two Before / After media frames are intentionally empty; see `assets/MEDIA-SLOTS.md`.
-- `index.html` carries a commented "Download for macOS" CTA. Enable it only when a real signed build
-  has a URL.
-- `assets/README.md` has the editing, deployment and pre-publication checklist.
+## Publishing
+
+GitHub Pages serves the root of `main` (`.nojekyll`, no build). Merging to `main` publishes.
+
+## Rules for the copy
+
+- The demo is labelled as a demo and never touches the microphone.
+- State only what the app does. No invented numbers, testimonials or download links.
+- Add a download button only when a signed build exists at a real URL.
 
 MIT © 2026 Zelquen contributors

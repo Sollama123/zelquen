@@ -1,33 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="glow" cx="50%" cy="18%" r="70%">
-      <stop offset="0" stop-color="#57F0BD" stop-opacity=".26"/>
-      <stop offset="1" stop-color="#57F0BD" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#050B08"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <g fill="none" stroke="#57F0BD" stroke-width="4"
-     stroke-linecap="round">
-    <path d="M84 99h22m8-10v20m8-23v26m8-35v44m8-29v14m8-7h22"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F4F1EA"/>
+  <path d="M80 100h22m8-10v20m8-23v26m8-35v44m8-29v14m8-7h22" fill="none" stroke="#A93A12" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="ui-serif, 'New York', Georgia, serif" font-weight="600" fill="#1A1813">
+    <text x="190" y="115" font-size="44">Zelquen</text>
+    <text x="76" y="300" font-size="92" letter-spacing="-2">Hold a key. Speak.</text>
+    <text x="76" y="410" font-size="92" letter-spacing="-2" fill="#A93A12" font-style="italic">It’s typed.</text>
   </g>
-  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
-    <text x="186" y="113" fill="#F2F8F4" font-size="42"
-          font-weight="700" letter-spacing="-1.8">Zelquen</text>
-    <text x="80" y="295" fill="#F2F8F4" font-size="94"
-          letter-spacing="-4" font-weight="800">Say it.</text>
-    <text x="80" y="397" fill="#57F0BD" font-size="94"
-          letter-spacing="-4" font-weight="800">It's written.</text>
-    <text x="84" y="500" fill="#A0B5AA" font-size="30">
-      Private, hold-to-talk dictation for macOS.
-    </text>
-  </g>
-  <path d="M735 318h60m12-9v18m12-27v36m12-46v56
-    m12-73v90m12-102v114m12-83v52m12-44v36m12-52v68
-    m12-92v116m12-144v172m12-116v60m12-47v34m12-27v20
-    m12-43v66m12-78v90m12-66v42m12-32v22m12-17v12m12-6h90"
-    stroke="#57F0BD" stroke-width="5" fill="none"
-    stroke-linecap="round"/>
-  <path d="M84 555h1032" stroke="#1B2A23" stroke-width="2"/>
+  <path d="M80 490h1040" stroke="#D8D2C4" stroke-width="2"/>
+  <text x="80" y="555" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="32" fill="#57524A">Private dictation for macOS, transcribed on your Mac.</text>
 </svg>
