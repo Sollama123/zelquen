@@ -74,15 +74,23 @@ kbd {
 .skip:focus { top: 1rem; }
 
 .notice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .9rem;
   margin: 0;
-  padding: .6rem 1.25rem;
+  padding: 1rem 1.25rem;
   background: var(--accent);
   color: var(--on-accent);
-  text-align: center;
-  font-size: .95rem;
+  font-size: clamp(1rem, 1.5vw, 1.06rem);
   line-height: 1.5;
 }
-.notice strong { font-weight: 700; }
+.notice-icon { flex: none; width: 2rem; height: 2rem; fill: currentColor; }
+.notice-body { display: grid; gap: .15rem; max-width: 54rem; }
+.notice-title { font: 600 1.35em/1.15 var(--serif); letter-spacing: -.01em; }
+@media (max-width: 640px) {
+  .notice { flex-direction: column; text-align: center; gap: .4rem; }
+}
 
 /* Header */
 .site-header {

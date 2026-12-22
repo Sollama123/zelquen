@@ -4,7 +4,8 @@ Website changes. The app version shown on the page stays 0.1.0.
 
 ## Unreleased
 
-- The project is temporarily suspended: a notice at the top of the page, the install section and the FAQ say so.
+- The project is temporarily suspended: a larger notice at the top of the page (with the reason: making it lightweight
+  and training the models is really hard), the install section and the FAQ say so.
 - Redesigned as one page with a serif headline, one accent colour, light and dark.
 - The demo now sits on the first screen and is a single action: hold the key, let go, a sample sentence appears.
   The text field, copy-only switch, simulated clipboard and reset button are gone.
