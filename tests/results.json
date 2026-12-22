@@ -1,0 +1,900 @@
+{
+  "when": "2026-12-21T14:25:28.491Z",
+  "results": [
+    {
+      "name": "no console errors/warnings on load",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all requests are local files",
+      "ok": true,
+      "detail": "3 requests; "
+    },
+    {
+      "name": "no missing favicon.ico request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "index.html + 6 assets exist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "one <h1>",
+      "ok": true,
+      "detail": "1; text=\"Say it. It's written.\""
+    },
+    {
+      "name": "h1 text matches copy deck",
+      "ok": true,
+      "detail": "Say it. It's written."
+    },
+    {
+      "name": "headings descend logically (no skipped level)",
+      "ok": true,
+      "detail": "1,2,2,3,3,3,3,2,2,3,3,2,3,3,3,3,3,3,3,3,3,3,2,3,2,3,2,2,2,2"
+    },
+    {
+      "name": "landmarks header/nav/main/footer present",
+      "ok": true,
+      "detail": "{\"header\":true,\"nav\":true,\"main\":true,\"footer\":true}"
+    },
+    {
+      "name": "skip link is first focusable element",
+      "ok": true,
+      "detail": "{\"href\":\"#main\",\"first\":true}"
+    },
+    {
+      "name": "no inline event handlers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no external asset URLs in src/href",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "all in-page anchors resolve",
+      "ok": true,
+      "detail": "9 unique anchors; broken: "
+    },
+    {
+      "name": "title exact",
+      "ok": true,
+      "detail": "Zelquen — private hold-to-talk dictation for macOS"
+    },
+    {
+      "name": "meta description exact",
+      "ok": true,
+      "detail": "Hold a key, speak, let go. Zelquen transcribes locally on your Mac and pastes at your cursor. No account, no cloud, no audio leaving your machine."
+    },
+    {
+      "name": "html lang=en",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "meta color-scheme light dark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two theme-color metas (light+dark)",
+      "ok": true,
+      "detail": "(prefers-color-scheme: light) => #F6F3EA ; (prefers-color-scheme: dark) => #070C0A"
+    },
+    {
+      "name": "OG tags present (4)",
+      "ok": true,
+      "detail": "[\"website\",\"Zelquen — Say it. It's written.\",\"Private, hold-to-talk dictation for macOS. Your voice stays on your Mac.\",\"assets/og-image.svg\"]"
+    },
+    {
+      "name": "Twitter tags present (4)",
+      "ok": true,
+      "detail": "[\"summary_large_image\",\"Zelquen — private dictation for macOS\",\"Hold a key, speak, let go. Transcribed on your Mac.\",\"assets/og-image.svg\"]"
+    },
+    {
+      "name": "OG image points at local file that exists",
+      "ok": true,
+      "detail": "assets/og-image.svg"
+    },
+    {
+      "name": "JSON-LD parses",
+      "ok": true,
+      "detail": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"Zelquen\",\"softwareVersion\":\"0.1.0\",\"applicationCategory\":\"ProductivityApplication\",\"operatingSystem\":\"macOS 14+\",\"description\":\"P"
+    },
+    {
+      "name": "JSON-LD SoftwareApplication fields",
+      "ok": true,
+      "detail": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"Zelquen\",\"softwareVersion\":\"0.1.0\",\"applicationCategory\":\"ProductivityApplication\",\"operatingSystem\":\"macOS 14+\",\"description\":\"Private hold-to-talk dictation with local transcription on your Mac.\",\"license\":\"https://opensource.org/license/mit\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"}}"
+    },
+    {
+      "name": "JSON-LD has no aggregateRating",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "exactly two media slots",
+      "ok": true,
+      "detail": "[\"before/image\",\"after/video\"]"
+    },
+    {
+      "name": "slot kinds: before=image, after=video",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "slots are empty (no element children, no media, no text)",
+      "ok": true,
+      "detail": "[{\"slot\":\"before\",\"kind\":\"image\",\"children\":0,\"childMedia\":0,\"ariaHidden\":\"true\",\"text\":\"\"},{\"slot\":\"after\",\"kind\":\"video\",\"children\":0,\"childMedia\":0,\"ariaHidden\":\"true\",\"text\":\"\"}]"
+    },
+    {
+      "name": "slots are aria-hidden until owner adds media",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no <img>/<video>/<iframe> anywhere in page",
+      "ok": true,
+      "detail": "img=0 video=0 iframe=0"
+    },
+    {
+      "name": "FAQ uses <details>, 10 answers",
+      "ok": true,
+      "detail": "10: Does my audio go anywhere? | Is there a download? | Does it work in every app? | What does it cost? | Which Macs? | Other languages? | Can I use my own speech model? | What happens if I hold the key too long? | Does it record when I'm not dictating? | Why does macOS ask for Input Monitoring?"
+    },
+    {
+      "name": "first FAQ open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no rendered download link/button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero CTA is a demo anchor, not a download",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy deck: eyebrow PRIVATE DICTATION FOR MACOS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy deck: demo label present in visible text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy deck: build note present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy deck: BEFORE / AFTER labels present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy deck: BEFORE/AFTER headings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy deck: h2 The same sentence, two ways.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy deck: hero promise",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy deck: Copied — press ⌘V appears in page copy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "footer copyright string",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no fake testimonials / ratings / user counts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "demo section says it is a simulation and nothing is recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "external links all have rel=noopener noreferrer",
+      "ok": true,
+      "detail": "[{\"href\":\"https://brew.sh/\",\"rel\":\"noopener noreferrer\",\"target\":null}]"
+    },
+    {
+      "name": "no target=_blank without rel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no site file mentions \"whisper\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no site file mentions \"Sayline\" (renamed Zelquen)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "brand: header and giant footer wordmark read Zelquen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy: rendered text never says Sayline or whisper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy: brand name Zelquen used throughout",
+      "ok": true,
+      "detail": "22"
+    },
+    {
+      "name": "css: no literal colours outside the token blocks",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "hero: oversized h1 (>= 90px at 1280, weight >= 700)",
+      "ok": true,
+      "detail": "{\"size\":110.08,\"weight\":800}"
+    },
+    {
+      "name": "hero: 24 animated waveform bars",
+      "ok": true,
+      "detail": "24 bars, 24 animating"
+    },
+    {
+      "name": "hero: CSS typewriter on the typed line",
+      "ok": true,
+      "detail": "hv-type"
+    },
+    {
+      "name": "cinematic dark bands present (>= 5 .band-dark sections)",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "scroll progress present and at zero at top of page",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "scroll progress advances with scroll",
+      "ok": true,
+      "detail": "{\"p\":0.1111,\"y\":900}"
+    },
+    {
+      "name": "reveal elements are gated on the js class",
+      "ok": true,
+      "detail": "30 [data-reveal]"
+    },
+    {
+      "name": "scroll reveal: every [data-reveal] block ends fully visible",
+      "ok": true,
+      "detail": "{\"total\":30,\"inClass\":30,\"hidden\":0}"
+    },
+    {
+      "name": "no-JS: content is never hidden (reveal gated on html.js)",
+      "ok": true,
+      "detail": "{\"jsClass\":false,\"opacity\":1,\"h1\":\"Say it. It's written.\"}"
+    },
+    {
+      "name": "initial state idle, hud empty, aria-pressed=false",
+      "ok": true,
+      "detail": "{\"state\":\"idle\",\"hud\":\"\",\"timer\":\"\",\"pressed\":\"false\",\"icon\":\"#mic\",\"text\":\"\",\"chipHidden\":true,\"chipText\":\"\",\"caretVisible\":\"rgb(87, 240, 189)\",\"waveDisplay\":\"none\",\"waveAnim\":\"voice\",\"waveState\":\"paused\",\"editable\":\"plaintext-only\",\"hudLive\":\"status/polite\",\"timerHidden\":\"true\",\"scrollTop\":0,\"edHeight\":180}"
+    },
+    {
+      "name": "HUD role=status aria-live=polite, timer aria-hidden",
+      "ok": true,
+      "detail": "status/polite timer aria-hidden=true"
+    },
+    {
+      "name": "pointerdown → recording, Listening…, aria-pressed=true, icon mark",
+      "ok": true,
+      "detail": "{\"st\":\"recording\",\"hud\":\"Listening…\",\"pressed\":\"true\",\"icon\":\"#mark\"}"
+    },
+    {
+      "name": "recording: waveform visible and animating",
+      "ok": true,
+      "detail": "flex/voice/running"
+    },
+    {
+      "name": "timer ticks (m:ss), starts 0:00",
+      "ok": true,
+      "detail": "\"0:01\""
+    },
+    {
+      "name": "recording: caret hidden",
+      "ok": true,
+      "detail": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "pointerup → transcribing, Transcribing…, timer cleared",
+      "ok": true,
+      "detail": "{\"st\":\"transcribing\",\"hud\":\"Transcribing…\",\"timer\":\"\"}"
+    },
+    {
+      "name": "transcribing: icon hourglass",
+      "ok": true,
+      "detail": "#hourglass"
+    },
+    {
+      "name": "transcribing: wave shown but frozen",
+      "ok": true,
+      "detail": "flex/paused"
+    },
+    {
+      "name": "new start while transcribing is ignored",
+      "ok": true,
+      "detail": "transcribing"
+    },
+    {
+      "name": "transcribing → inserting after ~900 ms, HUD Pasted",
+      "ok": true,
+      "detail": "{\"st\":\"inserting\",\"hud\":\"Pasted\"}"
+    },
+    {
+      "name": "inserting: editor is read-only during typing",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "transcript types progressively",
+      "ok": true,
+      "detail": "6 chars"
+    },
+    {
+      "name": "full transcript inserted exactly",
+      "ok": true,
+      "detail": "Hold the key, say what you mean, let go."
+    },
+    {
+      "name": "editor never scrolled during insertion",
+      "ok": true,
+      "detail": "scrollTop=0"
+    },
+    {
+      "name": "editor height fixed (no layout shift)",
+      "ok": true,
+      "detail": "180 → 180"
+    },
+    {
+      "name": "idle after ~1.2 s, HUD cleared, icon mic",
+      "ok": true,
+      "detail": "{\"state\":\"idle\",\"hud\":\"\",\"timer\":\"\",\"pressed\":\"false\",\"icon\":\"#mic\",\"text\":\"Hold the key, say what you mean, let go.\",\"chipHidden\":true,\"chipText\":\"\",\"caretVisible\":\"rgb(87, 240, 189)\",\"waveDisplay\":\"none\",\"waveAnim\":\"voice\",\"waveState\":\"paused\",\"editable\":\"plaintext-only\",\"hudLive\":\"status/polite\",\"timerHidden\":\"true\",\"scrollTop\":0,\"edHeight\":180}"
+    },
+    {
+      "name": "Escape during recording → Cancelled, nothing inserted",
+      "ok": true,
+      "detail": "{\"st\":\"cancelled\",\"hud\":\"Cancelled\",\"text\":\"\"}"
+    },
+    {
+      "name": "cancelled → idle after ~1.2 s",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape during transcribing → Cancelled",
+      "ok": true,
+      "detail": "{\"st\":\"cancelled\",\"hud\":\"Cancelled\"}"
+    },
+    {
+      "name": "cancelled transcribe leaves editor empty",
+      "ok": true,
+      "detail": "{\"t\":\"\",\"st\":\"idle\"}"
+    },
+    {
+      "name": "pointer drag off keycap stops recording",
+      "ok": true,
+      "detail": "transcribing / Transcribing…"
+    },
+    {
+      "name": "keyboard Space keydown → recording",
+      "ok": true,
+      "detail": "recording/Listening…"
+    },
+    {
+      "name": "keyboard Space keyup → transcribing",
+      "ok": true,
+      "detail": "transcribing"
+    },
+    {
+      "name": "keyboard Escape cancels keyboard session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard Enter keydown → recording",
+      "ok": true,
+      "detail": "recording"
+    },
+    {
+      "name": "keyboard Enter keyup → transcribing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reset during recording → idle, editor empty, nothing stale",
+      "ok": true,
+      "detail": "{\"pre\":\"recording\",\"st\":\"idle\",\"text\":\"\",\"timer\":\"\"}"
+    },
+    {
+      "name": "no stale text appears after Reset",
+      "ok": true,
+      "detail": "{\"t\":\"\",\"st\":\"idle\"}"
+    },
+    {
+      "name": "Reset during insertion → idle, editor stays empty",
+      "ok": true,
+      "detail": "{\"st\":\"idle\",\"text\":\"\"}"
+    },
+    {
+      "name": "copy-only switch toggles",
+      "ok": true,
+      "detail": "checked=true"
+    },
+    {
+      "name": "copy-only → HUD \"Copied — press ⌘V\", editor untouched",
+      "ok": true,
+      "detail": "{\"hud\":\"Copied — press ⌘V\",\"st\":\"inserting\",\"text\":\"\"}"
+    },
+    {
+      "name": "copy-only → clipboard chip revealed with transcript",
+      "ok": true,
+      "detail": "{\"hidden\":false,\"text\":\"Hold the key, say what you mean, let go.\"}"
+    },
+    {
+      "name": "chip labelled as simulated, not a real clipboard write",
+      "ok": true,
+      "detail": "CLIPBOARD Simulated · not copied to your device"
+    },
+    {
+      "name": "copy-only → idle after ~2.4 s",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy-only switch untoggles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "copy-only chip does not change stage height (reserved space)",
+      "ok": true,
+      "detail": "583.125 → 583.125"
+    },
+    {
+      "name": "no getUserMedia / MediaRecorder / AudioContext calls throughout",
+      "ok": true,
+      "detail": "{\"gum\":0,\"mr\":0,\"ac\":0}"
+    },
+    {
+      "name": "Copy commands gives feedback (copied or selected fallback)",
+      "ok": true,
+      "detail": "Build commands copied."
+    },
+    {
+      "name": "clipboard holds exactly the displayed build commands",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "build commands contain no fake clone URL",
+      "ok": true,
+      "detail": "# From the parent of your Zelquen checkout ; cd zelquen ; swift build ; swift test ; ./scripts/build-app.sh ; open dist/Zelquen.app"
+    },
+    {
+      "name": "simulated voice field prefilled with a default sentence",
+      "ok": true,
+      "detail": "Hold the key, say what you mean, let go."
+    },
+    {
+      "name": "typed voice text lands in the document verbatim (punctuation included)",
+      "ok": true,
+      "detail": "\"Meet me at 9:30 — bring the Q3 numbers, not the slides!\""
+    },
+    {
+      "name": "Reset leaves the simulated voice text alone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "empty voice field -> \"No speech detected.\", nothing inserted",
+      "ok": true,
+      "detail": "{\"st\":\"failed\",\"hud\":\"No speech detected.\",\"text\":\"\"}"
+    },
+    {
+      "name": "light 360px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=360 clientWidth=360"
+    },
+    {
+      "name": "light 360px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light 360px: both frames 16:10",
+      "ok": true,
+      "detail": "before:320x200=1.600 after:320x200=1.600"
+    },
+    {
+      "name": "light 360px: frames stack",
+      "ok": true,
+      "detail": "top=1957 top=2474"
+    },
+    {
+      "name": "light 360px: nav collapses behind menu button",
+      "ok": true,
+      "detail": "nav=none toggle=flex"
+    },
+    {
+      "name": "light 390px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "light 390px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light 390px: both frames 16:10",
+      "ok": true,
+      "detail": "before:350x219=1.600 after:350x219=1.600"
+    },
+    {
+      "name": "light 390px: frames stack",
+      "ok": true,
+      "detail": "top=4319 top=4829"
+    },
+    {
+      "name": "light 390px: nav collapses behind menu button",
+      "ok": true,
+      "detail": "nav=none toggle=flex"
+    },
+    {
+      "name": "light 768px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "light 768px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light 768px: both frames 16:10",
+      "ok": true,
+      "detail": "before:336x210=1.600 after:336x210=1.600"
+    },
+    {
+      "name": "light 768px: nav collapses behind menu button",
+      "ok": true,
+      "detail": "nav=none toggle=flex"
+    },
+    {
+      "name": "light 1024px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1024 clientWidth=1024"
+    },
+    {
+      "name": "light 1024px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1024px: both frames 16:10",
+      "ok": true,
+      "detail": "before:449x280=1.600 after:449x280=1.600"
+    },
+    {
+      "name": "light 1024px: frames sit side by side",
+      "ok": true,
+      "detail": "top=3472 left=51 top=3472 left=524"
+    },
+    {
+      "name": "light 1024px: desktop nav visible, no hamburger",
+      "ok": true,
+      "detail": "nav=flex toggle=none"
+    },
+    {
+      "name": "light 1280px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1280 clientWidth=1280"
+    },
+    {
+      "name": "light 1280px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1280px: both frames 16:10",
+      "ok": true,
+      "detail": "before:561x350=1.600 after:561x350=1.600"
+    },
+    {
+      "name": "light 1280px: frames sit side by side",
+      "ok": true,
+      "detail": "top=3802 left=64 top=3802 left=655"
+    },
+    {
+      "name": "light 1280px: desktop nav visible, no hamburger",
+      "ok": true,
+      "detail": "nav=flex toggle=none"
+    },
+    {
+      "name": "light 1440px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "light 1440px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "light 1440px: both frames 16:10",
+      "ok": true,
+      "detail": "before:574x359=1.600 after:574x359=1.600"
+    },
+    {
+      "name": "light 1440px: frames sit side by side",
+      "ok": true,
+      "detail": "top=3974 left=130 top=3974 left=736"
+    },
+    {
+      "name": "light 1440px: desktop nav visible, no hamburger",
+      "ok": true,
+      "detail": "nav=flex toggle=none"
+    },
+    {
+      "name": "dark 360px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=360 clientWidth=360"
+    },
+    {
+      "name": "dark 360px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 360px: both frames 16:10",
+      "ok": true,
+      "detail": "before:320x200=1.600 after:320x200=1.600"
+    },
+    {
+      "name": "dark 360px: frames stack",
+      "ok": true,
+      "detail": "top=4443 top=4960"
+    },
+    {
+      "name": "dark 360px: nav collapses behind menu button",
+      "ok": true,
+      "detail": "nav=none toggle=flex"
+    },
+    {
+      "name": "dark 390px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=390 clientWidth=390"
+    },
+    {
+      "name": "dark 390px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 390px: both frames 16:10",
+      "ok": true,
+      "detail": "before:350x219=1.600 after:350x219=1.600"
+    },
+    {
+      "name": "dark 390px: frames stack",
+      "ok": true,
+      "detail": "top=4319 top=4829"
+    },
+    {
+      "name": "dark 390px: nav collapses behind menu button",
+      "ok": true,
+      "detail": "nav=none toggle=flex"
+    },
+    {
+      "name": "dark 768px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=768 clientWidth=768"
+    },
+    {
+      "name": "dark 768px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 768px: both frames 16:10",
+      "ok": true,
+      "detail": "before:336x210=1.600 after:336x210=1.600"
+    },
+    {
+      "name": "dark 768px: nav collapses behind menu button",
+      "ok": true,
+      "detail": "nav=none toggle=flex"
+    },
+    {
+      "name": "dark 1024px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1024 clientWidth=1024"
+    },
+    {
+      "name": "dark 1024px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1024px: both frames 16:10",
+      "ok": true,
+      "detail": "before:449x280=1.600 after:449x280=1.600"
+    },
+    {
+      "name": "dark 1024px: frames sit side by side",
+      "ok": true,
+      "detail": "top=3472 left=51 top=3472 left=524"
+    },
+    {
+      "name": "dark 1024px: desktop nav visible, no hamburger",
+      "ok": true,
+      "detail": "nav=flex toggle=none"
+    },
+    {
+      "name": "dark 1280px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1280 clientWidth=1280"
+    },
+    {
+      "name": "dark 1280px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1280px: both frames 16:10",
+      "ok": true,
+      "detail": "before:561x350=1.600 after:561x350=1.600"
+    },
+    {
+      "name": "dark 1280px: frames sit side by side",
+      "ok": true,
+      "detail": "top=3802 left=64 top=3802 left=655"
+    },
+    {
+      "name": "dark 1280px: desktop nav visible, no hamburger",
+      "ok": true,
+      "detail": "nav=flex toggle=none"
+    },
+    {
+      "name": "dark 1440px: no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=1440 clientWidth=1440"
+    },
+    {
+      "name": "dark 1440px: nothing clipped horizontally",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dark 1440px: both frames 16:10",
+      "ok": true,
+      "detail": "before:574x359=1.600 after:574x359=1.600"
+    },
+    {
+      "name": "dark 1440px: frames sit side by side",
+      "ok": true,
+      "detail": "top=3974 left=130 top=3974 left=736"
+    },
+    {
+      "name": "dark 1440px: desktop nav visible, no hamburger",
+      "ok": true,
+      "detail": "nav=flex toggle=none"
+    },
+    {
+      "name": "frames have plain surface, no background image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "body/secondary text ≥ 4.5:1 in both themes",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "signal text on paper/surface ≥ 4.5:1",
+      "ok": true,
+      "detail": "signal on paper: 5.92 | signal on surface: 6.57 | signal on paper: 12.62 | signal on surface: 11.96"
+    },
+    {
+      "name": "primary button contrast ≥ 4.5:1",
+      "ok": true,
+      "detail": "paper on signal: 5.92 | paper on signal: 12.62"
+    },
+    {
+      "name": "band-dark text contrast >= 4.5:1 on every pair",
+      "ok": true,
+      "detail": "all ok"
+    },
+    {
+      "name": "all element ids are unique",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sticky header never covers an anchored target",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every anchor lands with its target just below the sticky header",
+      "ok": true,
+      "detail": "#how: top=100 headerBottom=80 | #demo: top=100 headerBottom=80 | #compare: top=100 headerBottom=80 | #privacy: top=100 headerBottom=80 | #build: top=100 headerBottom=80 | #features: top=100 headerBottom=80 | #faq: top=100 headerBottom=80 | #requirements: top=100 headerBottom=80"
+    },
+    {
+      "name": "skip link is off-screen unless focused",
+      "ok": true,
+      "detail": "{\"bottom\":-50,\"transform\":\"matrix(1, 0, 0, 1, 0, -113.369)\"}"
+    },
+    {
+      "name": "reduced motion: waveform bars static (animation none)",
+      "ok": true,
+      "detail": "{\"st\":\"recording\",\"text\":\"\",\"timer\":\"0:00\",\"anim\":\"none\",\"waveDisplay\":\"flex\",\"caretAnim\":\"none\"}"
+    },
+    {
+      "name": "reduced motion: hero bars static, typed line fully shown, all reveal blocks visible",
+      "ok": true,
+      "detail": "{\"revealHidden\":0,\"heroAnim\":\"none\",\"heroTextFull\":true,\"barAnim\":\"none\"}"
+    },
+    {
+      "name": "reduced motion: transcript inserted instantly",
+      "ok": true,
+      "detail": "40 chars after 1.0 s, state=inserting"
+    },
+    {
+      "name": "mobile menu opens with aria-expanded=true and label change",
+      "ok": true,
+      "detail": "{\"m0\":{\"nav\":\"none\",\"exp\":\"false\"},\"m1\":{\"nav\":\"flex\",\"exp\":\"true\",\"label\":\"Close navigation\"}}"
+    },
+    {
+      "name": "Escape closes mobile menu and returns focus to toggle",
+      "ok": true,
+      "detail": "{\"nav\":\"none\",\"exp\":\"false\",\"focus\":\"menu-toggle\"}"
+    },
+    {
+      "name": "mobile nav link closes menu and navigates",
+      "ok": true,
+      "detail": "{\"nav\":\"none\",\"hash\":\"#demo\"}"
+    }
+  ]
+}

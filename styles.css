@@ -73,6 +73,17 @@ kbd {
 .skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--accent); color: var(--on-accent); z-index: 1; }
 .skip:focus { top: 1rem; }
 
+.notice {
+  margin: 0;
+  padding: .6rem 1.25rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-align: center;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.notice strong { font-weight: 700; }
+
 /* Header */
 .site-header {
   display: flex;

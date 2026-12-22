@@ -1,7 +1,8 @@
 # Zelquen website
 
-> ⚠️ **No longer maintained — permanently suspended.**
-> This repository is archived and read-only, kept for reference only. No support, no updates.
+> ⏸ **Temporarily suspended.**
+> Zelquen is on hold for now — closed for the time being. There is no download, no support and no
+> updates while it is suspended; this repository and the site stay up for reference.
 
 The static site for **Zelquen**, private hold-to-talk dictation for macOS: hold a key, speak, let go,
 and the words are typed at your cursor, transcribed on your Mac. The app itself is not in this repository.
