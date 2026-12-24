@@ -8,7 +8,7 @@
 The static site for **Zelquen**, private hold-to-talk dictation for macOS: hold a key, speak, let go,
 and the words are typed at your cursor, transcribed on your Mac. The app itself is not in this repository.
 
-**Live:** https://macforgehq.github.io/zelquen/
+**Live:** https://macshed.github.io/zelquen/
 
 No build step, framework or runtime dependency. Open `index.html`.
 

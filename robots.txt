@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://macforgehq.github.io/zelquen/sitemap.xml
+Sitemap: https://macshed.github.io/zelquen/sitemap.xml

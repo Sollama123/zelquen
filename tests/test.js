@@ -8,7 +8,7 @@ const assert = require('assert/strict');
 
 const ROOT = path.resolve(__dirname, '..');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
-const LIVE = 'https://macforgehq.github.io/zelquen/';
+const LIVE = 'https://macshed.github.io/zelquen/';
 const first = 'Running ten minutes late, start without me.';
 
 const server = http.createServer((req, res) => {
